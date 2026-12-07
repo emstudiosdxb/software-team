@@ -22,31 +22,42 @@ Every decision, task and progress note lives in three Markdown files inside each
 - `stacks/app/`, `stacks/web/` and `stacks/game/` hold per-stack rules and builder skills.
 - `vendor/` holds upstream checklists, refreshed by `update-vendors.sh`.
 
-## Use it in a new project
-From the root of the project repo:
+## Step by step
+
+### Phase A: set up this repo (one time)
+1. Create the `software-team` repo on GitHub (private is fine) and make sure the Claude GitHub App has access to it.
+2. Add the core and stack files from this repo.
+3. Pull the upstream skills into `vendor/` and commit them:
 
 ```bash
-STUDIO_REPO_OWNER=emstudiosdxb bash <(gh api repos/emstudiosdxb/software-team/contents/bootstrap.sh -H 'Accept: application/vnd.github.raw') --stack app
+./update-vendors.sh
 ```
 
-Choose `--stack app`, `--stack web` or `--stack game`.
-Then commit `.claude/`, `.github/`, `docs/` and `CLAUDE.md`.
+### Phase B: start a project
+4. Create a new GitHub repo for the project, clone it, and run the following from its root.
+   Choose `--stack app`, `--stack web` or `--stack game`.
 
-## Run Hurdle 0
-Start a Cloud session on the project and send:
+```bash
+bash <(gh api repos/emstudiosdxb/software-team/contents/bootstrap.sh -H 'Accept: application/vnd.github.raw') --stack app
+```
+
+   Then commit `.claude/`, `.github/`, `docs/` and `CLAUDE.md`.
+5. Run Hurdle 0 in a Cloud session on the new project and send:
 
 ```text
 Use skill 00-idea-founder. Help me refine my idea, discover the "Why", define our North Star End Goal, and build our initial Backlog.
 ```
 
-## Every later task
-Open a brand-new session and send:
+   Answer the 5 questions, review `docs/pm/END-GOAL.md` and `docs/pm/BACKLOG.md` in the PR, merge only when happy, then close the session.
+6. For every task in `docs/pm/BACKLOG.md`, open a brand-new Cloud session on `main` and send:
 
 ```text
 Read docs/pm/END-GOAL.md, docs/pm/BACKLOG.md, and the end of docs/pm/LOGBOOK.md. Execute ONLY the next task marked NEXT, explain your work in plain English, update the Backlog and Logbook, and open a PR.
 ```
 
-Merge the PR once you are happy, then start the next task in a fresh session.
+   Check the plain-English summary and preview link.
+   Ask for tweaks in the PR, or say "Go back to Hurdle X and change Y" to rethink an earlier step.
+   Merge when you are 100% happy, then start the next task in a fresh session.
 
 ## Notes
 - The preview workflow needs `VERCEL_TOKEN` and `EXPO_TOKEN` repository secrets.
